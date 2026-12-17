@@ -48,7 +48,7 @@ export function Search() {
   const show = open && q.length >= 2;
 
   return (
-    <div ref={box} className="relative order-last w-full sm:order-none sm:ml-auto sm:w-72 lg:w-96">
+    <div ref={box} className="relative order-last w-full sm:order-none sm:ml-auto sm:w-64 xl:w-80">
       <input
         ref={input}
         id="search"

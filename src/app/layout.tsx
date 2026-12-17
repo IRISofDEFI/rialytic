@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 import { Header } from "@/components/header";
+import { Providers } from "@/components/providers";
 import "./globals.css";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
@@ -16,8 +17,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={manrope.variable}>
       <body className="flex min-h-dvh flex-col bg-bg font-sans text-sm">
-        <Header />
-        <main className="flex flex-1 flex-col">{children}</main>
+        <Providers>
+          <Header />
+          <main className="flex flex-1 flex-col">{children}</main>
+        </Providers>
         <footer className="flex flex-wrap gap-x-6 gap-y-1 border-t border-line px-4 py-4 text-[13px] text-mute md:px-6">
           <span>
             Token data from{" "}
