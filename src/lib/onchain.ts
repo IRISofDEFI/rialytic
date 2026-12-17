@@ -2,10 +2,12 @@ import { BaseError, ContractFunctionRevertedError, formatUnits, getAddress, isAd
 
 const given = (v: string | undefined) => (v && isAddress(v) ? getAddress(v) : null);
 
-/** The live contracts on Base Sepolia. Empty until they are deployed. The env values are for local testing. */
-export const TOKEN = given(process.env.NEXT_PUBLIC_TOKEN || "");
-export const MARKET = given(process.env.NEXT_PUBLIC_MARKET || "");
+/** The live contracts on Base Sepolia. The env values are only for testing against a local chain. */
+export const TOKEN = given(process.env.NEXT_PUBLIC_TOKEN || "0xCC0ee112382F730Eec9959467Aa70C7eF628B75d");
+export const MARKET = given(process.env.NEXT_PUBLIC_MARKET || "0x759BB9bE2Fa204A786eC29FFB5a96022eB84F577");
 export const SCAN = "https://sepolia.basescan.org";
+/** Shows the verified source code, which Basescan only does with an API key. */
+export const CODE = "https://base-sepolia.blockscout.com/address";
 export const FAUCET = "https://docs.base.org/get-started/get-funds";
 
 export const FEEDS = [

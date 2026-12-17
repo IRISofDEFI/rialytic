@@ -7,6 +7,15 @@ Yes or No prediction markets for Base Sepolia, using a free test token with no v
 | `TestToken` | ERC-20 play money. Anyone can claim 1,000 tRIAL a day |
 | `PredictionMarket` | Takes bets, settles markets and pays winners |
 
+## Live on Base Sepolia
+
+| Contract | Address |
+|---|---|
+| TestToken | [`0xCC0ee112382F730Eec9959467Aa70C7eF628B75d`](https://base-sepolia.blockscout.com/address/0xCC0ee112382F730Eec9959467Aa70C7eF628B75d#code) |
+| PredictionMarket | [`0x759BB9bE2Fa204A786eC29FFB5a96022eB84F577`](https://base-sepolia.blockscout.com/address/0x759BB9bE2Fa204A786eC29FFB5a96022eB84F577#code) |
+
+Both are verified on Sourcify, so the source code can be read on the explorer.
+
 ## How a market works
 
 1. People bet Yes or No until the market closes. All bets go into one pool.

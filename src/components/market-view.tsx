@@ -11,7 +11,7 @@ import {
   MARKET,
   payout,
   questionOf,
-  SCAN,
+  CODE,
   stageOf,
   strikeText,
   TOKEN,
@@ -90,7 +90,7 @@ export function MarketView({ id, start }: { id: number; start: number }) {
             <p>The owner of this site enters the real result after the event. If it&apos;s cancelled or unclear, everyone is refunded.</p>
           )}
           <p>Winners share the whole pool, with no fees. If nobody picked the winning side, or it isn&apos;t settled within 3 days, everyone gets their bet back.</p>
-          <p><a className="text-sky hover:underline" href={`${SCAN}/address/${MARKET}`} target="_blank" rel="noreferrer">See the contract on Basescan</a></p>
+          <p><a className="text-sky hover:underline" href={`${CODE}/${MARKET}#code`} target="_blank" rel="noreferrer">Read the contract code</a></p>
         </section>
       </div>
     </div>
