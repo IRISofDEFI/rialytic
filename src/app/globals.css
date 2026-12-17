@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Every colour lives here. Change the brand by changing these lines. */
+/* "static" keeps every colour in the build, because the chart reads them by name. */
+@theme static {
+  --color-bg: #101112;
+  --color-panel: #181818;
+  --color-raised: #202224;
+  --color-line: #2a2d30;
+  --color-ink: #f1f4f6;
+  --color-mute: #9db0bf;
+  --color-slate: #62798b;
+  --color-brand: #154a69;
+  --color-brand-up: #1b5c82;
+  --color-navy: #15395b;
+  --color-sky: #3f9fd8;
+  --color-up: #1db88e;
+  --color-down: #ef5b63;
+  --color-down-fill: #db3f48;
+  --color-care: #d9a441;
+  --font-sans: var(--font-manrope), "Segoe UI", system-ui, sans-serif;
+}
+
+html { color-scheme: dark; background: var(--color-bg); }
+body { color: var(--color-ink); font-weight: 500; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+button, a, select { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--color-sky); outline-offset: 2px; border-radius: 4px; }
+::selection { background: var(--color-brand); color: #fff; }
+
+.shimmer { background: var(--color-raised); border-radius: 4px; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }

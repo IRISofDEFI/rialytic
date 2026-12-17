@@ -1,71 +1,46 @@
 # Rialytic
 
-**Two tools for builders evaluating Rialo.**
+Live token prices across chains, with charts, trades and plain-language warning signs.
 
-Rialytic helps blockchain developers understand the real economics of building on Rialo versus traditional multi-middleware stacks. Built on Subzero Labs' published compound marginalization research.
+## What it does
 
----
+- **Token list:** trending, new and top-volume pairs on Ethereum, Solana, Base, BNB Chain, Arbitrum and Polygon
+- **Token page:** candlestick chart, latest trades, buying and selling activity, holders
+- **Warning signs:** checks liquidity, pool age, whether people can sell, who holds the supply, and whether more tokens can be created
+- **Search** by name or address, and a **watchlist** saved on your device
 
-## Tools
+Next: prediction markets on Base Sepolia, using test tokens with no value.
 
-### 1. Compound Marginalization Calculator
-Input your current protocol stack — oracle, keeper, indexer, bridge, scheduler. See your real monthly operational cost broken down by middleware layer. Compare it side-by-side against what the same protocol costs on Rialo's integrated stack.
+## How it works
 
-### 2. Stake-for-Service Sustainability Planner
-Input your RLO staking position, yield rate, and routing fraction. See whether your protocol can fund itself indefinitely from staking yield alone — and what the minimum staking amount is to reach self-sustainability.
+Market data comes from [GeckoTerminal](https://www.geckoterminal.com)'s public API, which allows only a few requests a minute without a key. The app is built around that limit:
 
----
+1. The server caches each answer, so all visitors share one request.
+2. The cache route only passes on the requests this app makes. Everything else is refused, so it can't be used as an open proxy.
+3. If the server is refused, the visitor's browser asks GeckoTerminal directly.
+4. If that fails too, the last prices stay on screen and the app tries again.
 
-## Background
+| File | Job |
+|---|---|
+| `src/lib/market.ts` | Request rules, and turning API answers into typed data |
+| `src/lib/signs.ts` | The warning sign rules |
+| `src/lib/server.ts`, `src/lib/load.ts` | Cached server requests, and the browser fallback |
+| `src/components/chart.tsx` | The candlestick chart |
 
-Most serious onchain protocols don't just pay the base chain for execution. They pay a stack of middleware providers — oracle, keeper, indexer, bridge — each pricing independently, each optimizing for their own margins.
+Built with Next.js, React, TypeScript, Tailwind CSS and Lightweight Charts by TradingView.
 
-Subzero Labs (Rialo's core dev team) published research naming this **compound marginalization**: when multiple monopolistic middlemen sit in the same supply chain, the combined cost can erase up to 90% of total economic surplus for certain operations.
-
-Rialytic makes that research interactive. Enter your stack. See the numbers.
-
----
-
-## Tech Stack
-
-- Vite + React 18
-- React Router v6
-- Tailwind CSS
-- Recharts
-
----
-
-## Running Locally
+## Run it
 
 ```bash
-git clone https://github.com/[your-handle]/rialytic
-cd rialytic
 npm install
 npm run dev
+npm test
 ```
 
-Open `http://localhost:5173`
+No keys are needed.
 
----
+## Earlier version
 
-## Data Sources
+Rialytic began as two cost calculators for blockchain builders. They are kept in the `calculators` branch.
 
-Cost estimates are based on:
-- [Subzero Labs compound marginalization research](https://rialo.io/posts)
-- [Rialo Foundations I: Double Marginalization in Crypto](https://rialo.io/posts)
-- [Supermodularity and System Welfare](https://rialo.io/posts)
-- [Stake-for-Service documentation](https://rialo.io/posts)
-
-Individual middleware costs are estimates based on public pricing from Chainlink, Gelato, The Graph, LayerZero, and Alchemy. Actual costs vary by usage, chain, and provider tier.
-
----
-
-## Built By
-
-[@Iris_of_Defi](https://x.com/Iris_of_Defi) — blockchain developer and DeFi analyst building at the intersection of decentralized tech, law, and finance.
-
----
-
-## Disclaimer
-
-This tool is for informational and planning purposes only. Not financial advice. Cost estimates are illustrative based on published research and public pricing.
+*For information only, not financial advice.*
