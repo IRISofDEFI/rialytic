@@ -13,9 +13,15 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#101112" };
 
+/** Runs before the page paints, so a saved light theme never flashes dark first. */
+const THEME = `try{if(localStorage.getItem("rialytic-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={manrope.variable}>
+    <html lang="en" className={manrope.variable} data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME }} />
+      </head>
       <body className="flex min-h-dvh flex-col bg-bg font-sans text-sm">
         <Providers>
           <Header />

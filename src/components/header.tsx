@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MARKET } from "@/lib/onchain";
 import { Search } from "./search";
+import { ThemeToggle } from "./theme";
 import { WalletButton } from "./wallet";
 
 const LINKS = [
@@ -33,7 +34,10 @@ export function Header() {
         ))}
       </nav>
       <Search />
-      <WalletButton />
+      <div className="ml-auto flex items-center gap-2 sm:ml-0">
+        <ThemeToggle />
+        <WalletButton />
+      </div>
     </header>
   );
 }

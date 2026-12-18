@@ -24,7 +24,7 @@ export async function EventList({ topic }: { topic: Topic }) {
           <dl className="mt-3 space-y-1.5">
             {e.options.map((o) => (
               <div key={o.name} className="relative flex justify-between gap-4 overflow-hidden rounded-md bg-panel px-3 py-1.5">
-                <i aria-hidden className="absolute inset-y-0 left-0 bg-brand/60" style={{ width: `${o.chance * 100}%` }} />
+                <i aria-hidden className="absolute inset-y-0 left-0 bg-sky/25" style={{ width: `${o.chance * 100}%` }} />
                 <dt className="relative truncate">{o.name}</dt>
                 <dd className="relative font-bold">{chance(o.chance)}</dd>
               </div>

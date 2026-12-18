@@ -11,6 +11,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { plainPrice, usd } from "@/lib/format";
 import type { Candle } from "@/lib/market";
+import { useTheme } from "./theme";
 
 type Parts = { chart: IChartApi; candles: ISeriesApi<"Candlestick">; volume: ISeriesApi<"Histogram"> };
 
@@ -19,6 +20,7 @@ export function Chart({ data, frame, label }: { data: Candle[]; frame: string; l
   const parts = useRef<Parts | null>(null);
   const fitted = useRef("");
   const [hover, setHover] = useState<number | null>(null);
+  const theme = useTheme(); // the chart draws with fixed colours, so it is rebuilt when the theme changes
 
   useEffect(() => {
     if (!box.current) return;
@@ -62,7 +64,7 @@ export function Chart({ data, frame, label }: { data: Candle[]; frame: string; l
       fitted.current = "";
       chart.remove();
     };
-  }, []);
+  }, [theme]);
 
   useEffect(() => {
     const p = parts.current;
@@ -78,7 +80,7 @@ export function Chart({ data, frame, label }: { data: Candle[]; frame: string; l
       p.chart.timeScale().setVisibleLogicalRange({ from: data.length - fit, to: data.length + 4 });
       fitted.current = frame;
     }
-  }, [data, frame]);
+  }, [data, frame, theme]);
 
   const shown = (hover !== null && data.find((d) => d.time === hover)) || data.at(-1);
   return (

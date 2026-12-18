@@ -40,7 +40,7 @@ export function WalletButton({ wide }: { wide?: boolean }) {
   const pick = (c: (typeof connectors)[number]) => connect({ connector: c, chainId: chain.id }, { onSuccess: () => setOpen(false) });
 
   return (
-    <div ref={box} className={`relative ${wide ? "" : "ml-auto sm:ml-0"}`}>
+    <div ref={box} className="relative">
       <button
         type="button"
         aria-expanded={open}
